@@ -40,7 +40,7 @@ async function readMoveByTitle(movieTitle){
     }
 }
 
-// readMoveByTitle("Dilwale Dulhania Le Jayenge");
+readMoveByTitle("Dilwale Dulhania Le Jayenge");
 
 // to get all movies in the database
 async function readAllMovies() {
@@ -52,7 +52,7 @@ async function readAllMovies() {
     }
 }
 
-// readAllMovies();
+readAllMovies();
 
 // get movie by director name
 async function readMovieByDirector(directorName) {
