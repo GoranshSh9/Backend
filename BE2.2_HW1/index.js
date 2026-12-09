@@ -54,7 +54,7 @@ async function allRestaurants() {
         throw error;
     }
 }
-allRestaurants();
+// allRestaurants();
 
 async function readRestaurantByName(restaurantName) {
     try {
@@ -64,7 +64,7 @@ async function readRestaurantByName(restaurantName) {
         throw error;
     }
 }
-readRestaurantByName("New Restaurant");
+// readRestaurantByName("New Restaurant");
 
 async function restaurantOffersReservations(reservationsNeeded) {
     try {
@@ -74,7 +74,7 @@ async function restaurantOffersReservations(reservationsNeeded) {
         throw error;
     }
 }
-restaurantOffersReservations(true);
+// restaurantOffersReservations(true);
 
 async function restaurantOffersDelivery(deliveryAvailable) {
     try {
@@ -84,7 +84,7 @@ async function restaurantOffersDelivery(deliveryAvailable) {
         throw error;
     }
 }
-restaurantOffersDelivery(true);
+// restaurantOffersDelivery(true);
 
 async function restaurantByPhoneNumber(phoneNumber) {
     try {
@@ -94,7 +94,7 @@ async function restaurantByPhoneNumber(phoneNumber) {
         throw error;
     }
 }
-restaurantByPhoneNumber("+1288997392");
+// restaurantByPhoneNumber("+1288997392");
 
 async function restaurantByCuisine(cuisine) {
     try {
@@ -104,5 +104,36 @@ async function restaurantByCuisine(cuisine) {
         throw error;
     }
 }
-restaurantByCuisine("Italian");
+// restaurantByCuisine("Italian");
 
+// BE2.3_HW1
+async function updateRestaurant(restaurantId, dataToUpdate) {
+    try {
+        const updatedRestaurant = await Restaurant.findByIdAndUpdate(restaurantId, dataToUpdate, { new: true });
+        console.log("Restaurant updated successfully:", updatedRestaurant);
+    } catch (error) {
+        console.log("Error updating restaurant:", error);
+    }
+}
+// updateRestaurant("6b0e3bac4363e5fbe8d9a7fc", {rating: 4.1});
+
+async function updateRestaurantName(restName, dataToUpdate) {
+    try {
+        const updatedRestaurant = await Restaurant.findOneAndUpdate({name: restName}, dataToUpdate, {new: true});
+        console.log("Restaurant name updated successfully:", updatedRestaurant);
+    } catch (error){
+        console.log("Error updating restaurant name:", error);
+    }
+}
+
+// updateRestaurantName("Somi", {name: "Som Sarovar"});
+
+async function updateRestaurantDelivery(mobile, dataToUpdate) {
+    try {
+        const updatedRestaurant = await Restaurant.findOneAndUpdate({phoneNumber: mobile}, dataToUpdate, {new: true});
+        console.log("Restaurant delivery status updated successfully:", updatedRestaurant);
+    } catch (error){
+        console.log("Error updating restaurant delivery status:", error);
+    }
+}
+updateRestaurantDelivery("+1288997392", {isDeliveryAvailable: true});
